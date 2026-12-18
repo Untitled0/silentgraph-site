@@ -11,6 +11,8 @@ export default defineConfig({
         main: resolve(root, 'index.html'),
         support: resolve(root, 'support/index.html'),
         privacy: resolve(root, 'privacy/index.html'),
+        docsBezel: resolve(root, 'docs/bezel/index.html'),
+        docsBezelSupport: resolve(root, 'docs/bezel/support/index.html'),
       },
     },
   },

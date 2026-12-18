@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bezel — Theme Documentation — SILENTGRAPH</title>
+<meta name="description" content="Setup and usage documentation for Bezel, a theme for jewelry stores: selling modes, spec table, size guide, presets." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="/"><span class="wm-light">SILENT</span><span class="wm-bold">GRAPH</span></a>
+  <nav class="site-nav">
+    <a href="/#about">About</a>
+    <a href="/#works">Works</a>
+    <a href="https://shop.silentgraph.design" target="_blank" rel="noopener">Shop</a>
+  </nav>
+</header>
+
+<main>
+  <section class="doc-head">
+    <p class="block-title">Bezel — Documentation</p>
+    <h1 class="doc-title">Bezel — Theme Documentation</h1>
+    <p class="block-text">
+      Bezel is a theme built for jewelry: ready pieces, made-to-order work, and
+      one-of-a-kind pieces in one catalogue, without workarounds. Almost
+      everything is done in the theme editor and the admin. The only setup step
+      outside the theme editor is creating eleven product metafield
+      definitions, once. No code editing is required anywhere in this guide.
+    </p>
+    <nav class="doc-toc" aria-label="Contents">
+      <a href="#getting-started">Getting started</a>
+      <a href="#metafields">Metafield definitions</a>
+      <a href="#selling-modes">Selling modes</a>
+      <a href="#tags">The three tags</a>
+      <a href="#product-page">Product page</a>
+      <a href="#size-guide">Size guide</a>
+      <a href="#presets">Presets</a>
+      <a href="#header-icons">Header and icons</a>
+      <a href="#images">Images</a>
+      <a href="#pages">Pages to create</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </section>
+
+  <div class="doc">
+    <h2 id="getting-started">1. Getting started</h2>
+    <ol>
+      <li><strong>Apply a preset.</strong> In the theme editor, open <strong>Theme settings</strong> and choose the preset that matches your register — Bezel, Facet, or Pave (see <a href="#presets">§7</a>). You can change presets later; it restyles the store and keeps your content.</li>
+      <li><strong>Check the wordmark.</strong> The header shows your shop name as text, set in the heading font, or your logo image if you upload one in the header section. Letter case and spacing are under <strong>Theme settings → Typography</strong> (Wordmark letter case / Wordmark letter spacing). The theme never hard-codes a brand name — the wordmark is always your store's own name.</li>
+      <li><strong>Set colors and fonts.</strong> Theme settings → Colors and Typography. The defaults are Cormorant for headings and Inter for body; any font in the Shopify font library can be substituted.</li>
+      <li><strong>Add your menus.</strong> Assign a main menu in the header section (dropdowns are supported) and a footer menu under Theme settings → Store.</li>
+      <li><strong>Write your trust lines.</strong> Theme settings → Buy box &amp; trust has three free-text lines shown in the product buy box — typically shipping, returns, and warranty, in your own words.</li>
+      <li><strong>Point enquiries at the right page.</strong> Theme settings → Product page → <strong>Contact / enquiry page</strong>. If left blank, enquiry buttons use <code>/pages/contact</code>. See <a href="#pages">§10</a>.</li>
+      <li><strong>Set an announcement or seasonal notice</strong> if you need one (Theme settings → Store). Both are blank-to-hide; the seasonal notice is the place for "orders placed after December 20 ship in January"-style lead-time messages, and it also appears on product pages under the fulfilment status.</li>
+      <li><strong>Upload a favicon</strong> under Theme settings → Store (square, 32 × 32 px or larger).</li>
+    </ol>
+    <p>Then do the one admin task in §2 — it unlocks the selling modes and the spec table.</p>
+
+    <h2 id="metafields">2. Create the <code>bezel.*</code> metafield definitions (one time)</h2>
+    <p>Bezel reads product data from metafields in the <code>bezel</code> namespace. Themes can't create metafield definitions for you, so you create them once in the admin: <strong>Settings → Metafields → Products → Add definition</strong>. After that, the fields appear at the bottom of every product edit page and you just fill them in.</p>
+    <p>The namespace and key must match exactly — <code>bezel.fulfilment</code>, not <code>global.fulfilment</code>. A definition created under any other namespace will not be read.</p>
+    <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Name (namespace.key)</th><th>Type</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>bezel.fulfilment</code></td><td>Single line text — <strong>with preset choices</strong> (see §3)</td><td>Switches the selling mode: badges, buy box, price display, and cart behaviour all follow</td></tr>
+        <tr><td>2</td><td><code>bezel.stones</code></td><td>Single line text</td><td>Stone information. Shown in the spec table and, if enabled, as a line on product cards</td></tr>
+        <tr><td>3</td><td><code>bezel.reference</code></td><td>Single line text</td><td>Reference number. Shown under the product title as "Ref. …" (toggle in theme settings)</td></tr>
+        <tr><td>4</td><td><code>bezel.lead_time</code></td><td>Single line text</td><td>Lead time, shown after the fulfilment status, e.g. "Made in 2–3 weeks"</td></tr>
+        <tr><td>5</td><td><code>bezel.variation_note</code></td><td>Multi-line text</td><td>Note on natural variation, shown under the fulfilment status on the product page</td></tr>
+        <tr><td>6</td><td><code>bezel.material</code></td><td>Single line text</td><td>Spec table — Material row</td></tr>
+        <tr><td>7</td><td><code>bezel.size</code></td><td>Single line text</td><td>Spec table — Size row</td></tr>
+        <tr><td>8</td><td><code>bezel.resizable</code></td><td>Single line text</td><td>Spec table — Resizing row. Free wording, shown as written, e.g. "Available within ±2 sizes" or "Not available"</td></tr>
+        <tr><td>9</td><td><code>bezel.dimensions</code></td><td>Single line text</td><td>Spec table — Dimensions row</td></tr>
+        <tr><td>10</td><td><code>bezel.weight</code></td><td>Single line text (include the unit)</td><td>Spec table — Weight row, e.g. "4.2 g". Use a text field, not a weight field — the theme prints the value as written</td></tr>
+        <tr><td>11</td><td><code>bezel.fit_note</code></td><td>Multi-line text</td><td>Fit note, shown in small type under the spec table</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Notes:</p>
+    <ul>
+      <li>The spec table (rows 6–10, plus Stones) prints <strong>only the rows that have a value</strong>, always in the order Material / Stones / Size / Resizing / Dimensions / Weight. Leave a field empty and the row disappears.</li>
+      <li><strong>Migrating from another theme?</strong> Values stored under a different namespace are not carried over. Re-enter them under <code>bezel.*</code> per product.</li>
+    </ul>
+
+    <h2 id="selling-modes">3. Selling modes: the <code>fulfilment</code> metafield</h2>
+    <p>When creating the <code>bezel.fulfilment</code> definition, choose single line text and <strong>limit it to preset choices</strong>. Register exactly these four values (lowercase, underscores). Free-typing invites typos, and an unrecognised value silently falls back to in-stock behaviour.</p>
+    <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Value</th><th>Meaning</th><th>What the store does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><em>(blank)</em></td><td>Not set</td><td>Treated as in stock — the default for ordinary products</td></tr>
+        <tr><td><code>in_stock</code></td><td>Ready piece, ships as usual</td><td>"In stock" status. Normal add-to-cart and checkout</td></tr>
+        <tr><td><code>made_to_order</code></td><td>Made after the order is placed</td><td>"Made to Order" badge on cards. Lead time (<code>bezel.lead_time</code>) shown on the product page. The photo-approval note (§5) appears only in this mode. Checkout works exactly like a normal sale</td></tr>
+        <tr><td><code>one_of_a_kind</code></td><td>A single, unique piece</td><td>"1/1" badge on cards. Product page shows "In stock — one of a kind". When the single unit sells, the piece shows as Sold</td></tr>
+        <tr><td><code>enquiry</code></td><td>Sold by consultation</td><td>Price is replaced by "Price on request" and the buy button becomes an enquiry button leading to your contact page</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Per-mode setup:</p>
+    <ul>
+      <li><strong>Made to order:</strong> set <code>fulfilment</code> to <code>made_to_order</code>, write the lead time in <code>bezel.lead_time</code> ("Ships in 3–5 business days", "Made in 2–3 weeks"), and add a <code>bezel.variation_note</code> if each piece differs slightly — this is where "each piece is finished by hand; small variations in texture are part of the making" belongs. In the cart, each made-to-order line carries the reminder text from Theme settings → Cart ("Made-to-order reminder"), so buyers see the terms again before paying.</li>
+      <li><strong>One of a kind:</strong> set the mode, keep inventory at 1, and let it sell. The Sold state is automatic, driven by inventory.</li>
+      <li><strong>Enquiry:</strong> set the mode and make sure your contact page is in place (§10). No price is shown for the product — the price area, cards, and buy box all switch to the enquiry route.</li>
+    </ul>
+    <p><strong>Sold-out pieces, generally:</strong> when a product is unavailable and has neither mode nor tag changing its behaviour, the buy button is replaced by a <strong>notify-me form</strong>. Signups are submitted as customer contacts tagged <code>notify</code> plus the product handle, so you can find them later in your customer list and write when a similar piece is ready.</p>
+
+    <h2 id="tags">4. The three tags</h2>
+    <p>Three behaviours are controlled by ordinary product <strong>tags</strong> instead of metafields. Tags are exact — lowercase, hyphens as shown. These are the only three tags the theme acts on; everything else about a product is metafields or settings.</p>
+    <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Tag</th><th>Effect</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>engravable</code></td><td>Adds an engraving field to the product page. The text the buyer enters is passed to the order as a line-item property, so it arrives with the order. The field label and the note under it (non-returnable, extra lead time, etc.) are yours to write: Theme settings → Buy box &amp; trust → Engraving field label / Engraving note</td></tr>
+        <tr><td><code>archive</code></td><td>For sold-out pieces you want to keep as a record of past work. Instead of the notify-me form, the product page shows a short note and a "commission something similar" call to action leading to your contact page</td></tr>
+        <tr><td><code>price-on-request</code></td><td>Hides the price and shows "Price on request" with an enquiry route — the same effect as <code>fulfilment</code> = <code>enquiry</code>, applied by tag. Useful when one particular piece is consultation-only while its mode is otherwise in stock or made to order</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>A quick way to remember it: <strong>modes live in the metafield, exceptions live in tags.</strong></p>
+
+    <h2 id="product-page">5. Product page details</h2>
+    <ul>
+      <li><strong>Variants or spec text?</strong> The rule the theme is built around: <em>variants are what buyers choose; specs are what buyers read.</em> If choosing it changes the price, the stock, or what gets made, make it a <strong>variant</strong> — ring sizes, a bangle's S / M / L, a chain's length (40 / 45 / 50 cm). Each variant carries its own price and inventory, and on a made-to-order piece the selected size is the size you make. If it only describes the one piece in front of the buyer, write it in the <strong>spec metafields</strong> (<code>bezel.size</code>, <code>bezel.dimensions</code>) — the inner diameter of a one-of-a-kind bangle, the total length of a finished necklace. The two work best together: give the bangle S / M / L variants <em>and</em> list each size's inner diameter in <code>bezel.size</code>, so the buyer picks a letter and can check it against a measurement. If a choice changes nothing — one size, one length, one piece — skip the variant; an unnecessary picker is just noise on a quiet page.</li>
+      <li><strong>Metal swatches.</strong> If a product has an option named <strong>Metal</strong>, <strong>Material</strong>, <strong>Color</strong>, <strong>Colour</strong>, <strong>素材</strong>, <strong>地金</strong> or <strong>カラー</strong>, its values are shown as round metal chips instead of text pills — the chip colour is guessed from the value's name, so names like <code>Silver</code>, <code>18K Gold</code>, <code>Yellow Gold</code>, <code>Rose Gold</code>, <code>White Gold</code> or <code>Platinum</code> (Japanese names such as シルバー or プラチナ work too) each get their metal's colour. A value whose name can't be guessed falls back to a pill, and a swatch configured on the value itself (via Shopify's category metafields) always takes priority over the guess. Prefer plain pills everywhere? Switch Theme settings → Product page → <strong>Picker style for metal / material / colour options</strong> to <strong>Pills</strong>. Tip: attach a photo of each metal to its variants — when a shopper picks a metal, the gallery moves to that variant's photo automatically.</li>
+      <li><strong>Photo-approval note (made-to-order only).</strong> If you send buyers a photo of the finished piece before shipping, say so: Theme settings → Buy box &amp; trust → enable <strong>Show photo-approval note on made-to-order pieces</strong> and write the note. It appears only on made-to-order products.</li>
+      <li><strong>Reference number.</strong> Shown under the product title as "Ref. …" from <code>bezel.reference</code>; hide it under Theme settings → Product page (Show reference number).</li>
+      <li><strong>Accordions and hallmark block.</strong> The product template ships with accordion blocks and a hallmark block. Edit, reorder, or remove them in the theme editor on the product template; they are ordinary blocks.</li>
+      <li><strong>Sticky information, dynamic checkout, pickup availability, Shop Pay Installments banner.</strong> All toggleable in the product section's own settings in the theme editor. Note that the dynamic checkout button ("Buy it now") is rendered by Shopify in Shopify's own styling when enabled; if it doesn't sit well with your register, turn it off in the same place.</li>
+      <li><strong>No-discount mode.</strong> If your brand never discounts, enable Theme settings → Product page → No-discount mode to hide compare-at prices.</li>
+    </ul>
+
+    <h2 id="size-guide">6. Editing the size guide table</h2>
+    <p>The size guide is a popup on the product page, built from <strong>Size guide row</strong> blocks on the product template — no app or separate page needed.</p>
+    <ol>
+      <li>Open the theme editor and go to a product template.</li>
+      <li>In the product section's block list, find the size guide row blocks. The theme ships with rows covering US / JP / EU equivalents with inside diameter and circumference in millimetres.</li>
+      <li>Click a row to edit its five fields: US / JP / EU / Inside Ø (mm) / Circumference (mm).</li>
+      <li>Add, remove, or reorder rows to match the sizes you actually offer — the popup shows exactly the rows present.</li>
+      <li>If you'd rather link out to a full page, set Theme settings → Product page → <strong>Size guide page</strong> instead.</li>
+    </ol>
+    <p>The theme does not convert sizes automatically. Sizes are whatever your store enters — JP, US, EU, or your own notation — in variants and in <code>bezel.size</code>. Keep the guide table in step with the sizes you write on each product, so the spec table and the guide never disagree.</p>
+
+    <h2 id="presets">7. Presets</h2>
+    <p>Presets live in <strong>Theme settings</strong> in the theme editor. Applying a preset changes design settings only — colors, fonts, grid shape and density, product-name casing, label and wordmark spacing, button style, and whether the stones line appears on cards. It does not change your products, pages, menus, or section content.</p>
+    <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>Bezel</th><th>Facet</th><th>Pave</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Background</td><td>White <code>#ffffff</code></td><td>Warm off-white <code>#faf8f5</code></td><td>Near-black <code>#0e0e0e</code></td></tr>
+        <tr><td>Text</td><td><code>#1a1a1a</code></td><td><code>#1a1714</code></td><td><code>#f2f2f2</code></td></tr>
+        <tr><td>Grid</td><td>3 columns, square (1/1) images</td><td>2 columns, portrait 4/5 images</td><td>4 columns, portrait 3/4 images</td></tr>
+        <tr><td>Product names</td><td>Uppercase</td><td>Natural case</td><td>Uppercase</td></tr>
+        <tr><td>Buttons</td><td>Solid</td><td>Outline</td><td>Solid (light on dark)</td></tr>
+        <tr><td>Stones line on cards</td><td>Off</td><td>On</td><td>Off</td></tr>
+        <tr><td>Wordmark</td><td>Capitalized, 10% spacing</td><td>Capitalized, 4% spacing</td><td>Uppercase, 35% spacing</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Every one of these values can be adjusted individually after applying a preset — the preset is a starting point, not a lock-in. Switching presets overwrites the design settings it covers, so if you've fine-tuned colors by hand, note them down before experimenting.</p>
+
+    <h2 id="header-icons">8. Header and icons</h2>
+    <p>On desktop, the header uses text labels for search and cart by default — "Search" and "Cart (2)". If you prefer glyphs, enable <strong>Show icons instead of text for search and cart (desktop only)</strong> in the header section: search becomes a magnifier, cart becomes a bag with a small count bubble (the bubble only appears when the cart has items).</p>
+    <p>On mobile the header is always icons, whatever the setting: menu on the left, the wordmark in the centre, search and bag on the right. The account link moves into the mobile menu drawer. Tap targets are kept at 44 px or larger.</p>
+
+    <h2 id="images">9. Images</h2>
+    <ul>
+      <li><strong>Product cards</strong> crop to the grid's image aspect (Theme settings → Product grid → Image aspect: 4/5, 1/1, or 3/4). Shoot or crop your main product photos to the ratio your preset uses — Bezel 1/1, Facet 4/5, Pave 3/4 — so nothing important is cut.</li>
+      <li><strong>Hover:</strong> cards show the product's second image on hover (toggle: Theme settings → Product grid → Show second image on hover). Keep the first two images a deliberate pair — typically the piece on its own, then worn.</li>
+      <li><strong>Product gallery</strong> shows media in the order you arrange them on the product. A consistent order reads best: the piece itself, worn, a detail, then the piece in context. The theme displays images at up to 1600 px wide; upload at least that for anything a buyer might zoom into.</li>
+      <li><strong>Hero images</strong> are delivered responsively (up to 2400 px wide). Upload wide originals and let the theme serve the right size.</li>
+    </ul>
+
+    <h2 id="pages">10. Pages to create</h2>
+    <ul>
+      <li><strong>Contact page</strong> — create a page and assign the <strong>page.contact</strong> template. This is where enquiry buttons land. Then select it in Theme settings → Product page → Contact / enquiry page (or leave the setting blank to use <code>/pages/contact</code>).</li>
+      <li><strong>Commission page</strong> — the <strong>page.commission</strong> template pairs a standard page with the Process section; use it to explain how commissions work alongside your enquiry route.</li>
+      <li><strong>Size guide page (optional)</strong> — only needed if you prefer a full page over the built-in popup; select it in Theme settings → Product page → Size guide page.</li>
+    </ul>
+
+    <h2 id="faq">11. FAQ</h2>
+    <h3>Do I need any apps to use Bezel?</h3>
+    <p>No. Selling modes, the spec table, engraving, the size guide, and enquiry routing are all built in. App blocks are supported on the product page if you want to add reviews or other app features, but nothing in the theme depends on one.</p>
+    <h3>Do I need to edit code?</h3>
+    <p>No. The only setup outside the theme editor is creating the eleven metafield definitions in §2, once, in the admin. Day-to-day, modes are chosen on the product edit page and everything else is a theme setting.</p>
+    <h3>I sell both ready pieces and made-to-order pieces. Do I need separate templates?</h3>
+    <p>No. The mode is per product, set by the <code>bezel.fulfilment</code> metafield. One catalogue can mix in-stock, made-to-order, one-of-a-kind, and enquiry pieces, and cards and product pages present each correctly.</p>
+    <h3>Can I hide the price on just one piece?</h3>
+    <p>Yes — either set its <code>fulfilment</code> to <code>enquiry</code>, or add the <code>price-on-request</code> tag. The price disappears and buyers are routed to your contact page.</p>
+    <h3>A one-off sold. How do I keep it on the store as past work?</h3>
+    <p>Add the <code>archive</code> tag. The notify-me form is replaced with a "commission something similar" call to action, so the piece keeps generating enquiries instead of sitting as a dead sold-out page.</p>
+    <h3>How do ring sizes work — options or text?</h3>
+    <p>Both. Sizes as purchasable choices are normal Shopify variants (rendered as pills, or as swatches where swatch data exists). The size recorded in <code>bezel.size</code> is display text for the spec table, and the popup size guide (§6) handles conversion between US, JP, EU, and millimetre sizing.</p>
+    <h3>Which languages does Bezel include?</h3>
+    <p>English and Japanese translations are built in. The wordmark, menus, and all content are your store's own — nothing about another brand is hard-coded.</p>
+    <h3>I already have products with metafields from my old theme. Will they show up?</h3>
+    <p>Only values under the <code>bezel.*</code> namespace are read. If your old theme used a different namespace, re-enter the values under <code>bezel.*</code> (the definitions in §2) — the theme can't see the old ones.</p>
+    <h3>How do updates work?</h3>
+    <p>Bezel is maintained on a monthly release cycle. Updates are delivered through the Shopify Theme Store, and installing one is always your choice — your published theme is never changed automatically. Updates are included in the purchase price; there is no subscription. See the <a href="/docs/bezel/support/">support page</a> for what support covers.</p>
+
+    <hr />
+    <p><em>Questions this guide doesn't answer: <a href="mailto:info@silentgraph.design">info@silentgraph.design</a> — see the <a href="/docs/bezel/support/">support page</a> for what's covered and how fast we reply.</em></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>© <span data-year>2026</span> SILENTGRAPH</span>
+  <span class="footer-links">
+    <a href="/support/">Support</a>
+    <a href="/privacy/">Privacy</a>
+  </span>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
