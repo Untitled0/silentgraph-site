@@ -114,6 +114,33 @@ main {
 }
 .block-link a:hover { opacity: 0.55; }
 
+/* ---------- works ---------- */
+.block-wide { max-width: none; }
+.work + .work { margin-top: 72px; }
+.work-media { margin-bottom: 26px; }
+.work-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.work-name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  max-width: 640px;
+}
+.work .block-text { max-width: 640px; }
+.work-meta {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--mut);
+  max-width: 640px;
+}
+
 /* ---------- footer ---------- */
 .site-footer {
   max-width: var(--maxw);
@@ -138,4 +165,5 @@ main {
 @media (max-width: 560px) {
   .site-nav a { margin-left: 18px; }
   .block { padding: 44px 0 52px; }
+  .work + .work { margin-top: 56px; }
 }
