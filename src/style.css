@@ -140,6 +140,14 @@ main {
   color: var(--mut);
   max-width: 640px;
 }
+.works-note {
+  margin: -8px 0 40px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--mut);
+  max-width: 640px;
+}
 
 /* ---------- footer ---------- */
 .site-footer {
